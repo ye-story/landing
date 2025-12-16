@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YES Mogilev | Свадебная полиграфия и аксессуары</title>
+    
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        :root {
+            --primary-color: #BFAFB2; /* Пыльная роза */
+            --primary-dark: #a39598;  /* Чуть темнее для ховера */
+            --secondary-color: #F7F5F2;
+            --text-color: #4A4A4A; 
+            --font-title: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+        h1, h2, h3 { font-family: var(--font-title); font-weight: 600; }
+        
+        h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 1rem; }
+        
+        .section-subtitle {
+            text-align: center; display: block; margin-bottom: 3rem;
+            color: #888; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        /* --- HEADER --- */
+        header { 
+            padding: 25px 0; 
+            position: absolute; 
+            width: 100%; 
+            top: 0; 
+            z-index: 100;
+            transition: all 0.4s ease;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            color: #ffffff;
+            font-family: var(--font-title); 
+            font-size: 2rem; 
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a {
+            position: relative;
+            margin-left: 35px;
+            font-weight: 400;
+            font-size: 0.95rem;
+            color: #ffffff; 
+            letter-spacing: 1px;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 1px;
+            bottom: 0; left: 0;
+            background-color: #ffffff; 
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after { width: 100%; }
+
+        /* КНОПКА В ХЕДЕРЕ (Особый стиль) */
+        .btn-header {
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 10px 25px; 
+            border-radius: 30px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .btn-header:hover {
+            background-color: #ffffff;
+            color: var(--text-color);
+            transform: translateY(-2px); /* Очень легкий подъем */
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- HERO SLIDER --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; 
+        }
+
+        .swiper-slide {
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slider::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.25);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 10; 
+            position: relative;
+            max-width: 800px;
+        }
+
+        /* Кнопка на главном (Hero) */
+        .btn-main {
+            display: inline-block;
+            padding: 18px 45px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            border: 1px solid var(--primary-color);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-main:hover {
+            background-color: transparent;
+            border-color: #ffffff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* --- СЕКЦИИ --- */
+        .features { padding: 100px 0; background: white; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; text-align: center; }
+        .feature-item i { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 25px; display: block; }
+        .feature-item h3 { font-size: 1.6rem; margin-bottom: 15px; }
+
+        .services { padding: 100px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: white; padding: 50px 40px; text-align: center;
+            transition: 0.4s; box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+        }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .price { display: block; margin-top: 25px; color: var(--primary-color); font-weight: bold; font-family: var(--font-title); font-size: 1.4rem; }
+
+        /* PORTFOLIO */
+        .portfolio { padding: 100px 0; background: white; }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .portfolio-item { height: 400px; overflow: hidden; position: relative; cursor: pointer; }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+        .portfolio-item:hover img { transform: scale(1.1); }
+
+        .portfolio-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: all 0.4s ease;
+            backdrop-filter: blur(3px);
+        }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-text {
+            color: white; font-family: var(--font-title); font-size: 1.8rem;
+            border: 1px solid #fff; padding: 15px 30px;
+        }
+
+        /* Кнопка в портфолио (исправленный ховер) */
+        .btn-portfolio {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: transparent;
+            color: var(--primary-color); /* Изначально цвет текста розовый */
+            border: 1px solid var(--primary-color); /* Рамка розовая */
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-portfolio:hover {
+            background-color: var(--primary-color); /* Заливка цветом */
+            color: #ffffff; /* Текст белый */
+            box-shadow: 0 5px 15px rgba(191, 175, 178, 0.4);
+            transform: translateY(-2px); /* Мягкий подъем */
+        }
+
+        /* CONTACTS */
+        .contact { padding: 120px 0; text-align: center; background-color: var(--primary-color); color: white; }
+        .contact-links { margin-top: 50px; display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
+        .contact-btn {
+            background: white; color: var(--text-color); padding: 18px 35px; border-radius: 40px; font-weight: 600;
+            display: flex; align-items: center; gap: 12px; transition: 0.3s;
+        }
+        .contact-btn:hover { background: var(--text-color); color: white; transform: translateY(-2px); }
+
+        footer { padding: 40px 0; text-align: center; font-size: 0.85rem; color: #999; background: #fff; border-top: 1px solid #eee; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-menu { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <div class="container nav-flex">
+            <div class="logo">YES Mogilev</div>
+            <nav class="nav-menu">
+                <a href="#about">О нас</a>
+                <a href="#services">Услуги</a>
+                <a href="#portfolio">Портфолио</a>
+            </nav>
+            <!-- Класс btn-header для правильного ховера -->
+            <a href="https://www.instagram.com/yes_mogilev/" class="btn-header" target="_blank">Instagram</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="swiper mySwiper hero-slider">
+            <div class="swiper-wrapper">
+                <!-- Слайды -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+              
+             
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+           
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');"></div>
+            </div>
+        </div>
+
+        <div class="container hero-content">
+            <h1>Ваша история начинается<br>с приглашения</h1>
+            <p style="font-size: 1.25rem; font-weight: 300; letter-spacing: 1px;">Полиграфия и аксессуары ручной работы</p>
+            <a href="#contact" class="btn-main">Заказать красоту</a>
+        </div>
+    </section>
+
+    <section id="about" class="features">
+        <div class="container">
+            <h2>Почему YES?</h2>
+            <span class="section-subtitle">Магия в деталях</span>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <h3>Уникальный дизайн</h3>
+                    <p>Никаких скучных шаблонов. Рисуем дизайн специально под вашу пару.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-hand-sparkles"></i>
+                    <h3>Ручная работа</h3>
+                    <p>Вяжем ленты, ставим сургучные печати, собираем конверты с любовью.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <h3>Доставка</h3>
+                    <p>Надежно упакуем и отправим ваш заказ почтой по всей Беларуси.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Наши услуги</h2>
+            <span class="section-subtitle">Выберите свой формат</span>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fa-regular fa-envelope" style="font-size: 2.5rem; color: #BFAFB2; margin-bottom: 25px;"></i>
+                    <h3>Бумажная полиграфия</h3>
+                    <p>Классика. Дизайнерская бумага, калька, конверты с сургучом. Для тех, кто ценит тактильность.</p>
+                    <span class="price">от 3.5 BYN / шт</span>
+                </div>
+                <div class="service-card" style="border: 1px solid var(--primary-color);">
+                    <i class="fa-solid fa-mobile-screen" style="font-size: 2.5rem; color: #BFAFB2; margin-bottom: 25px;"></i>
+                    <h3>Электронные приглашения</h3>
+                    <p>Стильные приглашения-ссылки для мессенджеров. Удобно отправить гостям в Telegram или Viber.</p>
+                    <span class="price">от 40 BYN</span>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-wine-glass" style="font-size: 2.5rem; color: #BFAFB2; margin-bottom: 25px;"></i>
+                    <h3>Аксессуары</h3>
+                    <p>Планы рассадки, карточки гостей, номерки на столы в едином стиле торжества.</p>
+                    <span class="price">Индивидуально</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2>Примеры работ</h2>
+            <span class="section-subtitle">Листайте вдохновение</span>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="./assets/img/01.jpg" alt="Сургуч">
+                    <div class="portfolio-overlay"><span class="portfolio-text">Сургуч & Крафт</span></div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="./assets/img/02.jpg" alt="Минимализм">
+                    <div class="portfolio-overlay"><span class="portfolio-text">Минимализм</span></div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="./assets/img/03.jpg" alt="Детали">
+                    <div class="portfolio-overlay"><span class="portfolio-text">Детали</span></div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80" alt="Digital">
+                    <div class="portfolio-overlay"><span class="portfolio-text">Digital Invite</span></div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80" alt="Рассадка">
+                    <div class="portfolio-overlay"><span class="portfolio-text">Рассадка</span></div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Декор">
+                    <div class="portfolio-overlay"><span class="portfolio-text">Меню & Декор</span></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <!-- ВОЗВРАЩЕННЫЙ ТЕКСТ -->
+                <p style="margin-bottom: 20px; color: #666; font-size: 0.95rem;">Больше 500 примеров в нашем профиле:</p>
+                <!-- НОВАЯ КНОПКА С КРАСИВЫМ ХОВЕРОМ -->
+                <a href="https://www.instagram.com/yes_mogilev/" target="_blank" class="btn-portfolio">Смотреть больше в Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Готовы начать вашу историю?</h2>
+            <p>Напишите нам, и мы поможем сделать ваш день безупречным.</p>
+            <div class="contact-links">
+                <a href="https://www.instagram.com/yes_mogilev/" target="_blank" class="contact-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <a href="tel:+375297478856" class="contact-btn"><i class="fa-solid fa-phone"></i> +375 29 747 88 56</a>
+                <a href="viber://chat?number=%2B375297478856" class="contact-btn"><i class="fa-brands fa-viber"></i> Viber</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 YES Mogilev. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Инициализация Swiper
+        var swiper = new Swiper(".mySwiper", {
+            effect: "fade",
+            loop: true,
+            speed: 1500,
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            simulateTouch: true, 
+            grabCursor: true,    
+            touchEventsTarget: 'container',
+            fadeEffect: { crossFade: true }
+        });
+
+        // ЛОГИКА СМЕНЫ ЦВЕТОВ ХЕДЕРА
+        window.onscroll = function() {
+            var header = document.getElementById("mainHeader");
+            var headerBtn = header.querySelector(".btn-header");
+            var logo = header.querySelector(".logo");
+            var links = header.querySelectorAll(".nav-menu a");
+
+            if (window.pageYOffset > 100) {
+                // Стиль при скролле (Белый фон, темный текст)
+                header.style.background = "rgba(255, 255, 255, 0.95)";
+                header.style.padding = "15px 0";
+                header.style.boxShadow = "0 5px 20px rgba(0,0,0,0.05)";
+                header.style.position = "fixed";
+                
+                logo.style.color = "#4A4A4A";
+                links.forEach(a => {
+                    a.style.color = "#4A4A4A";
+                    // Меняем цвет подчеркивания на темный/розовый при скролле (опционально)
+                    // a.style.textShadow = "none";
+                });
+                
+                // Кнопка при скролле: темная рамка, темный текст -> ховер черный
+                headerBtn.style.borderColor = "#4A4A4A";
+                headerBtn.style.color = "#4A4A4A";
+                
+                // Динамическое изменение ховера через JS сложнее, поэтому мы оставляем базовый CSS
+                // Но нам нужно, чтобы при наведении на скролле текст становился белым, а фон темным.
+                headerBtn.onmouseover = function() {
+                    this.style.backgroundColor = "#4A4A4A";
+                    this.style.color = "#ffffff";
+                }
+                headerBtn.onmouseout = function() {
+                    this.style.backgroundColor = "transparent";
+                    this.style.color = "#4A4A4A";
+                }
+
+            } else {
+                // Стиль вверху (Прозрачный фон, белый текст)
+                header.style.background = "transparent";
+                header.style.padding = "25px 0";
+                header.style.boxShadow = "none";
+                header.style.position = "absolute";
+                
+                logo.style.color = "#ffffff";
+                links.forEach(a => a.style.color = "#ffffff");
+                
+                // Кнопка вверху: белая
+                headerBtn.style.borderColor = "#ffffff";
+                headerBtn.style.color = "#ffffff";
+
+                // Возвращаем ховер для белой версии
+                headerBtn.onmouseover = function() {
+                    this.style.backgroundColor = "#ffffff";
+                    this.style.color = "#4A4A4A";
+                }
+                headerBtn.onmouseout = function() {
+                    this.style.backgroundColor = "transparent";
+                    this.style.color = "#ffffff";
+                }
+            }
+        };
+    </script>
+</body>
+</html>
